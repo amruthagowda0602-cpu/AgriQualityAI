@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Performance - AgriQuality AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f5;
+            color: #26352b;
+        }
+
+        header {
+            background: #174d32;
+            color: white;
+            padding: 22px 7%;
+        }
+
+        header h1 { font-size: 25px; }
+
+        header p {
+            margin-top: 6px;
+            color: #d5e8dc;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 7%;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #174d32;
+            font-weight: bold;
+            margin-right: 25px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .heading { margin-bottom: 25px; }
+
+        .heading h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #718078;
+            line-height: 1.5;
+        }
+
+        .model-title {
+            color: #174d32;
+            font-size: 21px;
+            margin: 30px 0 15px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000b;
+            border-left: 5px solid #268451;
+        }
+
+        .metric-card h3 {
+            color: #748078;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .metric-card .value {
+            font-size: 30px;
+            font-weight: bold;
+            color: #174d32;
+        }
+
+        .section {
+            background: white;
+            margin-top: 22px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000b;
+        }
+
+        .section h3 {
+            margin-bottom: 20px;
+            color: #174d32;
+        }
+
+        .section p {
+            line-height: 1.8;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 450px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: center;
+            border-bottom: 1px solid #edf0ed;
+        }
+
+        th {
+            background: #edf5ef;
+            color: #174d32;
+        }
+
+        .note {
+            background: #edf5ef;
+            padding: 17px;
+            border-radius: 8px;
+            margin-top: 20px;
+            line-height: 1.7;
+            color: #52665a;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #758078;
+        }
+
+        @media (max-width: 800px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                display: inline-block;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🧅 AgriQuality AI</h1>
+    <p>AI-Based Agricultural Produce Quality Assessment</p>
+</header>
+
+<nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('officer') }}">Officer Portal</a>
+    <a href="{{ url_for('farmer') }}">Farmer Portal</a>
+    <a href="{{ url_for('performance') }}">Performance</a>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h2>Model Performance Dashboard</h2>
+        <p>
+            Evaluation results of the YOLO onion detection model
+            and YOLO11n four-class quality classification model.
+        </p>
+    </div>
+
+    {% if metrics %}
+
+    <h3 class="model-title">1. Onion Detection Model</h3>
+
+    <div class="metrics-grid">
+
+        <div class="metric-card">
+            <h3>Detection Class Agreement</h3>
+            <div class="value">{{ metrics.get('class_accuracy', 0) }}%</div>
+        </div>
+
+        <div class="metric-card">
+            <h3>Precision</h3>
+            <div class="value">{{ metrics.get('precision', 0) }}%</div>
+        </div>
+
+        <div class="metric-card">
+            <h3>Recall</h3>
+            <div class="value">{{ metrics.get('recall', 0) }}%</div>
+        </div>
+
+        <div class="metric-card">
+            <h3>F1 Score</h3>
+            <div class="value">{{ metrics.get('f1_score', 0) }}%</div>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h3>Detection Test Dataset Summary</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Evaluation Parameter</th>
+                        <th>Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Test Objects</td>
+                        <td>{{ metrics.get('test_objects', 0) }}</td>
+                    </tr>
+                    <tr>
+                        <td>Total Predictions</td>
+                        <td>{{ metrics.get('total_predictions', 0) }}</td>
+                    </tr>
+                    <tr>
+                        <td>True Positives</td>
+                        <td>{{ metrics.get('true_positives', 0) }}</td>
+                    </tr>
+                    <tr>
+                        <td>False Positives</td>
+                        <td>{{ metrics.get('false_positives', 0) }}</td>
+                    </tr>
+                    <tr>
+                        <td>False Negatives</td>
+                        <td>{{ metrics.get('false_negatives', 0) }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note">
+            <strong>Detection Model:</strong> YOLO Onion Detection Model<br>
+            <strong>Detection Classes:</strong> DEFECTED_ONION and FRESH_ONION<br>
+            <strong>IoU Threshold:</strong> {{ metrics.get('iou_threshold', 0.5) }}<br>
+            Detection class agreement measures class correctness among matched objects.
+        </div>
+    </div>
+
+    {% endif %}
+
+    {% if classifier_metrics %}
+
+    <h3 class="model-title">2. Four-Class Quality Classification Model</h3>
+
+    <div class="metrics-grid">
+
+        <div class="metric-card">
+            <h3>Classification Accuracy</h3>
+            <div class="value">{{ classifier_metrics.get('accuracy', 0) }}%</div>
+        </div>
+
+        <div class="metric-card">
+            <h3>Macro Precision</h3>
+            <div class="value">{{ classifier_metrics.get('precision_macro', 0) }}%</div>
+        </div>
+
+        <div class="metric-card">
+            <h3>Macro Recall</h3>
+            <div class="value">{{ classifier_metrics.get('recall_macro', 0) }}%</div>
+        </div>
+
+        <div class="metric-card">
+            <h3>Macro F1 Score</h3>
+            <div class="value">{{ classifier_metrics.get('f1_score_macro', 0) }}%</div>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h3>Classification Test Dataset Summary</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Evaluation Parameter</th>
+                        <th>Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Total Test Images</td>
+                        <td>{{ classifier_metrics.get('total_test_images', 0) }}</td>
+                    </tr>
+                    <tr>
+                        <td>Correct Predictions</td>
+                        <td>{{ classifier_metrics.get('correct_predictions', 0) }}</td>
+                    </tr>
+                    <tr>
+                        <td>Incorrect Predictions</td>
+                        <td>{{ classifier_metrics.get('incorrect_predictions', 0) }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Class-Wise Classification Performance</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Quality Category</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1 Score</th>
+                        <th>Test Images</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, values in classifier_metrics.get('classes', {}).items() %}
+                    <tr>
+                        <td><strong>{{ name }}</strong></td>
+                        <td>{{ values.get('precision', 0) }}%</td>
+                        <td>{{ values.get('recall', 0) }}%</td>
+                        <td>{{ values.get('f1_score', 0) }}%</td>
+                        <td>{{ values.get('support', 0) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Four-Class Confusion Matrix</h3>
+
+        <p style="margin-bottom: 15px;">
+            Rows represent actual classes and columns represent predicted classes.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Actual / Predicted</th>
+                        {% for name in classifier_metrics.get('classes', {}).keys() %}
+                        <th>{{ name }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% set class_names = classifier_metrics.get('classes', {}).keys() | list %}
+                    {% for row in classifier_metrics.get('confusion_matrix', []) %}
+                    <tr>
+                        <th>{{ class_names[loop.index0] }}</th>
+                        {% for value in row %}
+                        <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note">
+            <strong>Classification Model:</strong> YOLO11n Classification Model<br>
+            <strong>Quality Categories:</strong>
+            HEALTHY, DAMAGED, ROTTEN and SPROUTED<br>
+            <strong>Evaluation Dataset:</strong> 253 test images
+        </div>
+    </div>
+
+    {% endif %}
+
+    {% if not metrics and not classifier_metrics %}
+    <div class="empty">
+        <h3>Performance data not available</h3>
+        <p>Please check your model evaluation files.</p>
+    </div>
+    {% endif %}
+
+</div>
+
+<footer>
+    AgriQuality AI | Onion Quality Assessment System
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Portal - AgriQuality AI</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f2;
+            color: #263326;
+        }
+
+        nav {
+            background: #174d2b;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #b9e58c;
+        }
+
+        .hero {
+            background: #e0f0df;
+            padding: 40px 7%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: #174d2b;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1250px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            color: #174d2b;
+            margin-bottom: 20px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .summary-card {
+            background: #f0f7ef;
+            padding: 22px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .summary-card h3 {
+            color: #426344;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #174d2b;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            min-width: 0;
+        }
+
+        .chart-card h3 {
+            color: #174d2b;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        th {
+            background: #174d2b;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5faf4;
+        }
+
+        .fresh {
+            color: #18833b;
+            font-weight: bold;
+        }
+
+        .defected {
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        .empty {
+            padding: 20px;
+            text-align: center;
+            color: #777;
+        }
+
+        .note {
+            color: #718071;
+            font-size: 13px;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: #174d2b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 800px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div>
+        <strong>🧅 AgriQuality AI</strong>
+        <p>ONION QUALITY ASSESSMENT</p>
+    </div>
+
+    <div>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('officer') }}">Officer Portal</a>
+        <a href="{{ url_for('farmer') }}">Farmer Portal</a>
+        <a href="{{ url_for('performance') }}">Performance</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Government Portal</h1>
+    <p>Overall Onion Procurement and Quality Monitoring Dashboard</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+    <h2>Procurement Centre-wise Quality Analysis</h2>
+
+    {% if center_summary %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Procurement Centre</th>
+                    <th>Assessments</th>
+                    <th>Total Onions</th>
+                    <th>Fresh Onions</th>
+                    <th>Defected Onions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for center in center_summary %}
+                <tr>
+                    <td><strong>{{ center.procurement_center }}</strong></td>
+                    <td>{{ center.total_assessments }}</td>
+                    <td>{{ center.total_onions }}</td>
+                    <td class="fresh">{{ center.total_fresh }}</td>
+                    <td class="defected">{{ center.total_defected }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty">No procurement centre data available yet.</p>
+    {% endif %}
+
+    <p class="note">
+        This section compares fresh and defected onion quantities across registered procurement centres.
+    </p>
+</section>
+
+    <section class="card">
+        <h2>Procurement Overview</h2>
+
+        <div class="summary">
+
+            <div class="summary-card">
+                <h3>Total Assessments</h3>
+                <p>{{ summary.total_assessments }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Farmers</h3>
+                <p>{{ summary.total_farmers }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Onions Assessed</h3>
+                <p>{{ summary.total_onions }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Fresh Onions</h3>
+                <p>{{ summary.total_fresh }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Defected Onions</h3>
+                <p>{{ summary.total_defected }}</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="charts-grid">
+
+        <div class="chart-card">
+            <h3>Fresh vs Defected Onions</h3>
+            <div class="chart-container">
+                <canvas id="qualityChart"></canvas>
+            </div>
+            <p class="note">
+                Distribution of fresh and defected onions across all recorded assessments.
+            </p>
+        </div>
+
+        <div class="chart-card">
+            <h3>Onions Assessed Per Record</h3>
+            <div class="chart-container">
+                <canvas id="assessmentChart"></canvas>
+            </div>
+            <p class="note">
+                Number of onions assessed in each procurement record.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="card">
+        <h2>Procurement and Assessment Records</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Farmer Name</th>
+                        <th>Farmer ID</th>
+                        <th>Procurement Center</th>
+                        <th>Batch Number</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Fresh</th>
+                        <th>Defected</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in records %}
+                    <tr>
+                        <td>{{ item.farmer_name or '-' }}</td>
+                        <td>{{ item.farmer_id or '-' }}</td>
+                        <td>{{ item.procurement_center or '-' }}</td>
+                        <td>{{ item.batch_id or '-' }}</td>
+                        <td>{{ item.date }}</td>
+                        <td>{{ item.total }}</td>
+                        <td class="fresh">{{ item.fresh }}</td>
+                        <td class="defected">{{ item.defected }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="empty">
+                            No procurement records available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <h3>AgriQuality AI</h3>
+    <p>AI-Based Onion Quality Assessment System</p>
+    <p>Smart Agriculture • Computer Vision • Digital Assessment</p>
+</footer>
+
+<script>
+    const freshCount = {{ summary.total_fresh | tojson }};
+    const defectedCount = {{ summary.total_defected | tojson }};
+
+    const recordLabels = {{ records | map(attribute='date') | list | tojson }};
+    const recordTotals = {{ records | map(attribute='total') | list | tojson }};
+
+    new Chart(document.getElementById("qualityChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Fresh Onions", "Defected Onions"],
+            datasets: [{
+                data: [freshCount, defectedCount],
+                backgroundColor: ["#36a66a", "#df6258"],
+                borderWidth: 2,
+                borderColor: "#ffffff"
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("assessmentChart"), {
+        type: "bar",
+        data: {
+            labels: recordLabels,
+            datasets: [{
+                label: "Total Onions",
+                data: recordTotals,
+                backgroundColor: "#398b58",
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    },
+                    title: {
+                        display: true,
+                        text: "Number of Onions"
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: "Assessment Date"
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

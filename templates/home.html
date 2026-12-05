@@ -1,0 +1,806 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriQuality AI | Intelligent Onion Quality Assessment</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #202b24;
+            background: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            min-height: 82px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            border-bottom: 1px solid #e9eee9;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            background: #173f2b;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            border-radius: 8px;
+        }
+
+        .brand-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #173f2b;
+            letter-spacing: -0.7px;
+        }
+
+        .brand-name span {
+            color: #9a7045;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #536057;
+        }
+
+        .nav-links a:hover {
+            color: #1c6740;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 12px 21px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .btn-outline {
+            border: 1px solid #1b5134;
+            color: #1b5134;
+        }
+
+        .btn-outline:hover {
+            background: #edf4ee;
+        }
+
+        .btn-primary {
+            background: #1b5134;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #123b25;
+            transform: translateY(-1px);
+        }
+
+        .hero {
+            min-height: 590px;
+            display: flex;
+            align-items: center;
+            padding: 75px 8%;
+            color: white;
+            background:
+                linear-gradient(90deg, rgba(9, 29, 18, 0.94) 0%, rgba(12, 35, 21, 0.84) 43%, rgba(12, 35, 21, 0.12) 100%),
+                url("https://images.pexels.com/photos/28830896/pexels-photo-28830896.jpeg?auto=compress&cs=tinysrgb&w=2000") center 48% / cover;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .eyebrow {
+            color: #c9d9b8;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 23px;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(38px, 5vw, 61px);
+            line-height: 1.14;
+            letter-spacing: -2px;
+            font-weight: 800;
+            margin-bottom: 23px;
+        }
+
+        .hero h1 span {
+            color: #c7d9a9;
+        }
+
+        .hero p {
+            max-width: 550px;
+            color: #e0e8df;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero .btn {
+            padding: 15px 25px;
+        }
+
+        .hero .btn-light {
+            color: #183c29;
+            background: #ffffff;
+        }
+
+        .hero .btn-light:hover {
+            background: #e8efe7;
+        }
+
+        .hero .btn-transparent {
+            color: white;
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        .hero .btn-transparent:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        .intro {
+            padding: 95px 10%;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 85px;
+            align-items: center;
+        }
+
+        .section-label {
+            color: #64805e;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(28px, 3vw, 39px);
+            color: #193c29;
+            line-height: 1.25;
+            letter-spacing: -1.1px;
+            margin-bottom: 20px;
+        }
+
+        .intro-text {
+            color: #68736b;
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        .intro-details {
+            display: grid;
+            gap: 24px;
+        }
+
+        .detail {
+            border-left: 3px solid #78946b;
+            padding-left: 20px;
+        }
+
+        .detail h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            color: #254b34;
+            margin-bottom: 7px;
+        }
+
+        .detail p {
+            color: #727d74;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .quality-section {
+            background: #f5f7f3;
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .quality-section .section-title {
+            margin-bottom: 13px;
+        }
+
+        .section-description {
+            color: #727d74;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto 42px;
+        }
+
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            text-align: left;
+        }
+
+        .quality-card {
+            background: white;
+            border: 1px solid #e8ece6;
+            border-radius: 7px;
+            overflow: hidden;
+            transition: 0.2s;
+        }
+
+        .quality-card:hover {
+            transform: translateY(-4px);
+            border-color: #b5c6ae;
+            box-shadow: 0 12px 30px rgba(30, 65, 40, 0.07);
+        }
+
+        .quality-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+            background: #e9eee7;
+        }
+
+        .quality-card-content {
+            padding: 22px 24px 26px;
+        }
+
+        .quality-number {
+            font-family: 'Manrope', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            color: #82977a;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+
+        .quality-card h3 {
+            color: #23452f;
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .quality-card p {
+            color: #788178;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .workflow {
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px 28px;
+            max-width: 1050px;
+            margin: 50px auto 0;
+            text-align: left;
+        }
+
+        .step {
+            display: flex;
+            gap: 17px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            min-width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            background: #eaf0e7;
+            color: #315b3b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .step h3 {
+            color: #294a34;
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            margin: 4px 0 8px;
+        }
+
+        .step p {
+            color: #778078;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .access-section {
+            margin: 0 8% 85px;
+            padding: 55px 7%;
+            background: #183e29;
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .access-section h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .access-section p {
+            color: #d0ddd1;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        .access-section .btn {
+            background: white;
+            color: #183e29;
+            white-space: nowrap;
+        }
+
+        .footer {
+            background: #102b1c;
+            color: #dce5dc;
+            padding: 35px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer strong {
+            font-family: 'Manrope', sans-serif;
+            color: white;
+            font-size: 16px;
+        }
+
+        .footer p {
+            color: #aab9ac;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 22px;
+            font-size: 12px;
+            color: #dce5dc;
+        }
+
+        .footer-links a:hover {
+            color: #c7d9a9;
+        }
+
+        @media (max-width: 1000px) {
+            .navbar {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 75px 7%;
+                background-position: 60% center;
+            }
+
+            .intro {
+                padding: 70px 7%;
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .quality-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .navbar {
+                min-height: 70px;
+            }
+
+            .brand-name {
+                font-size: 17px;
+            }
+
+            .nav-actions {
+                gap: 7px;
+            }
+
+            .nav-actions .btn {
+                padding: 10px 11px;
+                font-size: 11px;
+            }
+
+            .hero {
+                min-height: 560px;
+                padding: 65px 7%;
+                background:
+                    linear-gradient(90deg, rgba(9, 29, 18, 0.94), rgba(12, 35, 21, 0.65)),
+                    url("https://images.pexels.com/photos/28830896/pexels-photo-28830896.jpeg?auto=compress&cs=tinysrgb&w=1000") center / cover;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .quality-grid,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .quality-section,
+            .workflow {
+                padding: 65px 7%;
+            }
+
+            .quality-card img {
+                height: 210px;
+            }
+
+            .access-section {
+                margin: 0 5% 60px;
+                padding: 35px 25px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="{{ url_for('home') }}" class="brand">
+        <div class="brand-mark">AQ</div>
+        <div class="brand-name">AgriQuality<span> AI</span></div>
+    </a>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="#about">About</a>
+        <a href="#quality">Quality Assessment</a>
+        <a href="#workflow">How It Works</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="{{ url_for('farmer') }}" class="btn btn-outline">Farmer Portal</a>
+        <a href="{{ url_for('officer') }}" class="btn btn-primary">Officer Login</a>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">Agricultural Intelligence Platform</div>
+
+            <h1>
+                Smarter Onion
+                <span>Quality Assessment.</span>
+            </h1>
+
+            <p>
+                An AI-powered platform designed to support onion quality
+                inspection through image-based detection and classification.
+                Bringing a more consistent and technology-driven approach
+                to agricultural procurement.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{{ url_for('farmer') }}" class="btn btn-light">
+                    Farmer Portal
+                </a>
+                <a href="{{ url_for('officer') }}" class="btn btn-transparent">
+                    Officer Login
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="intro" id="about">
+        <div>
+            <div class="section-label">About the platform</div>
+
+            <h2 class="section-title">
+                Technology supporting better agricultural decisions.
+            </h2>
+
+            <p class="intro-text">
+                AgriQuality AI uses computer vision and deep learning
+                techniques to analyse onion images. The platform identifies
+                individual onions, evaluates their visible quality
+                characteristics and presents assessment results through
+                dedicated farmer and procurement officer portals.
+            </p>
+        </div>
+
+        <div class="intro-details">
+            <div class="detail">
+                <h3>AI-Based Detection</h3>
+                <p>
+                    Identifies onion regions in uploaded or captured images
+                    using an object detection model.
+                </p>
+            </div>
+
+            <div class="detail">
+                <h3>Four-Class Classification</h3>
+                <p>
+                    Classifies detected onion samples as Healthy, Damaged,
+                    Rotten or Sprouted.
+                </p>
+            </div>
+
+            <div class="detail">
+                <h3>Assessment Records</h3>
+                <p>
+                    Maintains assessment history and generates reports
+                    for authorised users.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="quality-section" id="quality">
+        <div class="section-label">Quality classification</div>
+
+        <h2 class="section-title">Four Onion Quality Categories</h2>
+
+        <p class="section-description">
+            The classification model evaluates each detected onion and
+            assigns it to one of the following quality categories.
+        </p>
+
+        <div class="quality-grid">
+
+            <div class="quality-card">
+                <img
+                    src="https://images.pexels.com/photos/7456550/pexels-photo-7456550.jpeg?auto=compress&cs=tinysrgb&w=700"
+                    alt="Onion bulbs"
+                    loading="lazy"
+                >
+
+                <div class="quality-card-content">
+                    <div class="quality-number">01 / CATEGORY</div>
+                    <h3>Healthy</h3>
+                    <p>
+                        Onion samples classified as healthy based on
+                        learned visual features.
+                    </p>
+                </div>
+            </div>
+
+            <div class="quality-card">
+                <img
+                    src="https://images.pexels.com/photos/7890170/pexels-photo-7890170.jpeg?auto=compress&cs=tinysrgb&w=700"
+                    alt="Onion close-up"
+                    loading="lazy"
+                >
+
+                <div class="quality-card-content">
+                    <div class="quality-number">02 / CATEGORY</div>
+                    <h3>Damaged</h3>
+                    <p>
+                        Onion samples showing visible physical damage
+                        or quality-related defects.
+                    </p>
+                </div>
+            </div>
+
+            <div class="quality-card">
+                <img
+                    src="https://images.pexels.com/photos/6316541/pexels-photo-6316541.jpeg?auto=compress&cs=tinysrgb&w=700"
+                    alt="Onion bulbs close-up"
+                    loading="lazy"
+                >
+
+                <div class="quality-card-content">
+                    <div class="quality-number">03 / CATEGORY</div>
+                    <h3>Rotten</h3>
+                    <p>
+                        Onion samples classified as rotten based on
+                        their visual characteristics.
+                    </p>
+                </div>
+            </div>
+
+            <div class="quality-card">
+                <img
+                    src="https://images.pexels.com/photos/11712982/pexels-photo-11712982.jpeg?auto=compress&cs=tinysrgb&w=700"
+                    alt="Onion with green shoots"
+                    loading="lazy"
+                >
+
+                <div class="quality-card-content">
+                    <div class="quality-number">04 / CATEGORY</div>
+                    <h3>Sprouted</h3>
+                    <p>
+                        Onion samples identified with visible
+                        sprouting characteristics.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="workflow" id="workflow">
+        <div class="section-label">Assessment process</div>
+
+        <h2 class="section-title">How the Platform Works</h2>
+
+        <p class="section-description">
+            A structured process from image submission to quality reporting.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">01</div>
+                <div>
+                    <h3>User Login</h3>
+                    <p>Farmers and officers access their respective portals.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <div>
+                    <h3>Image Capture</h3>
+                    <p>Upload or capture an image containing onions.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <div>
+                    <h3>Object Detection</h3>
+                    <p>The detection model identifies individual onion regions.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">04</div>
+                <div>
+                    <h3>Quality Classification</h3>
+                    <p>The classifier assigns a quality category to each detected onion.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">05</div>
+                <div>
+                    <h3>Result Summary</h3>
+                    <p>View detected onions and their quality distribution.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">06</div>
+                <div>
+                    <h3>Report Generation</h3>
+                    <p>Save assessment records and generate PDF reports.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="access-section">
+        <div>
+            <h2>Access the AgriQuality AI Platform</h2>
+
+            <p>
+                Sign in to your portal to submit onion images, review
+                assessment results and access authorised records.
+            </p>
+        </div>
+
+        <a href="{{ url_for('farmer') }}" class="btn">
+            Open Farmer Portal
+        </a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div>
+        <strong>AgriQuality AI</strong>
+        <p>AI-Based Onion Quality Assessment System</p>
+    </div>
+
+    <div class="footer-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('farmer') }}">Farmer Portal</a>
+        <a href="{{ url_for('officer') }}">Officer Login</a>
+    </div>
+
+    <p>Academic Project</p>
+</footer>
+
+</body>
+</html>

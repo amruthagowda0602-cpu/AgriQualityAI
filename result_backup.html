@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        🌾 AgriQuality AI
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/analyze">New Analysis</a>
+    </nav>
+</header>
+
+<section class="result-section">
+
+    <h1>Quality Analysis Result</h1>
+
+    <h2>{{ produce }}</h2>
+
+    <div class="result-card">
+
+        <h2>Uploaded Image</h2>
+
+        <img
+            src="{{ image_path }}"
+            class="result-image"
+            alt="Uploaded Produce"
+        >
+
+        <h2>AI Detection Result</h2>
+
+        {% if detection_image %}
+            <img
+                src="{{ detection_image }}"
+                class="result-image"
+                alt="AI detected onions"
+            >
+        {% endif %}
+
+        <p>{{ message }}</p>
+
+        <h3>Total Onions Detected: {{ total }}</h3>
+
+        {% if counts %}
+            <h3>Quality Summary</h3>
+
+            {% for quality, number in counts.items() %}
+                <p>
+                    {{ quality }}:
+                    <strong>{{ number }}</strong>
+                </p>
+            {% endfor %}
+        {% endif %}
+
+        {% if detections %}
+            <h3>Individual Onion Analysis</h3>
+
+            {% for detection in detections %}
+                <p>
+                    Onion {{ loop.index }}:
+                    <strong>
+                        {{ detection.get('class_name', detection.get('name', detection.get('class', 'Unknown'))) }}
+                    </strong>
+                    |
+                    Confidence:
+                    <strong>
+                        {{ detection.get('confidence', 0) }}%
+                    </strong>
+                </p>
+            {% endfor %}
+
+        {% else %}
+            <p>No onions detected in this image.</p>
+        {% endif %}
+
+    </div>
+
+    <a href="/analyze">
+        <button>Analyze Another Image</button>
+    </a>
+
+</section>
+
+</body>
+</html>

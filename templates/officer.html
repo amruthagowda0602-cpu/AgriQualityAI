@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Portal | AgriQuality AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7f4;
+            color: #26352b;
+        }
+
+        .navbar {
+            background: #ffffff;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5ebe5;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #174d2b;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .brand-mark {
+            width: 39px;
+            height: 39px;
+            border-radius: 9px;
+            background: #174d2b;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #285b38;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .page-container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .dashboard-header h2 {
+            font-size: 25px;
+            color: #203d2b;
+            margin-bottom: 7px;
+        }
+
+        .dashboard-header p {
+            color: #718075;
+            font-size: 14px;
+        }
+
+        .logout-button {
+            background: #fff;
+            border: 1px solid #e4baba;
+            color: #a52d2d;
+            padding: 10px 19px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .logout-button:hover {
+            background: #fff2f2;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(120deg, #174d2b, #286e40);
+            color: white;
+            border-radius: 13px;
+            padding: 35px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-banner .eyebrow {
+            color: #d0e5d4;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 13px;
+        }
+
+        .welcome-banner h1 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .welcome-banner p {
+            color: #e1eee4;
+            line-height: 1.7;
+            max-width: 650px;
+            font-size: 15px;
+        }
+
+        .section-heading {
+            margin: 30px 0 17px;
+        }
+
+        .section-heading h2 {
+            color: #203d2b;
+            font-size: 21px;
+            margin-bottom: 6px;
+        }
+
+        .section-heading p {
+            color: #78847b;
+            font-size: 13px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .action-card {
+            background: white;
+            border: 1px solid #e8eee8;
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .action-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(24, 70, 39, 0.08);
+        }
+
+        .card-number {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: #edf5ee;
+            color: #24643a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .action-card h3 {
+            color: #214b30;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .action-card p {
+            color: #758078;
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 65px;
+        }
+
+        .action-link {
+            display: inline-block;
+            margin-top: 16px;
+            background: #24643a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .action-link:hover {
+            background: #174d2b;
+        }
+
+        .registration-card {
+            background: white;
+            border: 1px solid #e8eee8;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 760px;
+            margin: 30px auto;
+        }
+
+        .registration-card h2 {
+            color: #214b30;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .registration-card .description {
+            color: #78847b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            margin-bottom: 5px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            color: #34523c;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dce5dd;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            background: #ffffff;
+        }
+
+        .form-group input:focus {
+            border-color: #34764a;
+            box-shadow: 0 0 0 3px rgba(52, 118, 74, 0.09);
+        }
+
+        .submit-button {
+            background: #24643a;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 13px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .submit-button:hover {
+            background: #174d2b;
+        }
+
+        .message {
+            padding: 13px 15px;
+            border-radius: 7px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .message.error {
+            background: #fff0f0;
+            color: #a52d2d;
+            border: 1px solid #f2d0d0;
+        }
+
+        .message.success {
+            background: #edf8ef;
+            color: #24643a;
+            border: 1px solid #cfe8d3;
+        }
+
+        .security-note {
+            background: #f0f6f0;
+            border-left: 4px solid #34764a;
+            padding: 15px;
+            margin-top: 23px;
+            border-radius: 5px;
+            color: #526a57;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .login-card {
+            max-width: 460px;
+            margin: 65px auto;
+            background: white;
+            border: 1px solid #e7ece7;
+            border-radius: 13px;
+            padding: 35px;
+            box-shadow: 0 8px 28px rgba(30, 65, 40, 0.06);
+        }
+
+        .login-card h2 {
+            color: #214b30;
+            font-size: 24px;
+            margin-bottom: 9px;
+        }
+
+        .login-card > p {
+            color: #78847b;
+            font-size: 14px;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .login-card .submit-button {
+            width: 100%;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 45px;
+            background: #ffffff;
+            border-top: 1px solid #e8eee8;
+            color: #53645a;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-small {
+            color: #89948c;
+            font-size: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .action-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 14px 5%;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .page-container {
+                padding: 0 14px;
+                margin-top: 22px;
+            }
+
+            .welcome-banner {
+                padding: 25px 21px;
+            }
+
+            .welcome-banner h1 {
+                font-size: 24px;
+            }
+
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .registration-card,
+            .login-card {
+                padding: 23px 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">
+        <div class="brand-mark">AQ</div>
+        <span>AgriQuality AI</span>
+    </div>
+
+    <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+</nav>
+
+<div class="page-container">
+
+    {% if login_required %}
+
+        <div class="login-card">
+            <h2>Officer Login</h2>
+            <p>Please sign in with your authorized officer account to access the procurement dashboard.</p>
+
+            {% if error %}
+                <div class="message error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('officer_login') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="form-group">
+                    <label for="username">Officer Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group" style="margin-top:17px;">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <button type="submit" class="submit-button">Sign In to Dashboard</button>
+            </form>
+
+            <div class="security-note">
+                Authorized procurement officers only. Please do not share your login credentials.
+            </div>
+        </div>
+
+    {% else %}
+
+        <div class="dashboard-header">
+            <div>
+                <h2>Officer Dashboard</h2>
+                <p>Welcome back, {{ username }}. Manage your procurement activities here.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('officer_logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout-button">Logout</button>
+            </form>
+        </div>
+
+        <section class="welcome-banner">
+            <div class="eyebrow">Procurement Management System</div>
+            <h1>Procurement Officer Portal</h1>
+            <p>
+                Monitor onion quality assessments, manage farmer registrations,
+                and access AI-based quality evaluation records through one
+                centralized dashboard.
+            </p>
+        </section>
+
+        <div class="section-heading">
+            <h2>Dashboard Services</h2>
+            <p>Choose an activity to continue.</p>
+        </div>
+
+        <div class="action-grid">
+
+            <div class="action-card">
+                <div class="card-number">01</div>
+                <h3>New Assessment</h3>
+                <p>Upload or capture onion images and perform AI-based quality assessment.</p>
+                <a href="{{ url_for('analyze') }}" class="action-link">
+                    Start Assessment
+                </a>
+            </div>
+
+            <div class="action-card">
+                <div class="card-number">02</div>
+                <h3>Model Performance</h3>
+                <p>Review detection and classification metrics, including model evaluation results.</p>
+                <a href="{{ url_for('performance') }}" class="action-link">
+                    View Performance
+                </a>
+            </div>
+
+            <div class="action-card">
+                <div class="card-number">03</div>
+                <h3>Assessment Records</h3>
+                <p>Access previous assessments and review historical onion quality records.</p>
+                <a href="{{ url_for('officer_records') }}" class="action-link">
+                    View Records
+                </a>
+            </div>
+
+        </div>
+
+        <section class="registration-card">
+            <h2>Farmer Registration</h2>
+            <p class="description">
+                Register a farmer and create a secure six-digit PIN.
+                The farmer can use these details to access the Farmer Portal.
+            </p>
+
+            {% if farmer_message %}
+                <div class="message {{ farmer_message_type }}">
+                    {{ farmer_message }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('officer_farmers') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="farmer_id">Farmer ID</label>
+                        <input
+                            type="text"
+                            id="farmer_id"
+                            name="farmer_id"
+                            placeholder="Enter Farmer ID"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="farmer_name">Farmer Name</label>
+                        <input
+                            type="text"
+                            id="farmer_name"
+                            name="farmer_name"
+                            placeholder="Enter farmer name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="mobile">Mobile Number</label>
+                        <input
+                            type="tel"
+                            id="mobile"
+                            name="mobile"
+                            placeholder="Enter 10-digit mobile number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="pin">Create 6-Digit Farmer PIN</label>
+                        <input
+                            type="password"
+                            id="pin"
+                            name="pin"
+                            placeholder="Enter 6-digit PIN"
+                            inputmode="numeric"
+                            pattern="[0-9]{6}"
+                            minlength="6"
+                            maxlength="6"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Register / Update Farmer
+                </button>
+            </form>
+
+            <div class="security-note">
+                <strong>Security reminder:</strong>
+                Keep the farmer's PIN private and share it directly with the registered farmer.
+                If a farmer forgets the PIN, you can set a new one using this form.
+            </div>
+        </section>
+
+    {% endif %}
+
+</div>
+
+<footer class="footer">
+    <p>AgriQuality AI | Onion Quality Assessment System</p>
+    <p class="footer-small">AI-powered agricultural quality monitoring</p>
+</footer>
+
+</body>
+</html>

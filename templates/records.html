@@ -1,0 +1,102 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Records - AgriQuality AI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f4;
+            margin: 0;
+            padding: 25px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+        h1 { color: #245b35; }
+        .table-wrap { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+            white-space: nowrap;
+        }
+        th {
+            background: #e8f2e9;
+            color: #245b35;
+        }
+        .back {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #245b35;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .empty {
+            padding: 25px;
+            text-align: center;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a class="back" href="{{ url_for('officer') }}">← Back to Officer Dashboard</a>
+
+    <h1>Assessment Records</h1>
+    <p>View historical onion quality assessments.</p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Farmer Name</th>
+                    <th>Farmer ID</th>
+                    <th>Procurement Center</th>
+                    <th>Batch ID</th>
+                    <th>Total</th>
+                    <th>Healthy</th>
+                    <th>Damaged</th>
+                    <th>Rotten</th>
+                    <th>Sprouted</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in assessments %}
+                <tr>
+                    <td>{{ record['id'] }}</td>
+                    <td>{{ record['farmer_name'] }}</td>
+                    <td>{{ record['farmer_id'] }}</td>
+                    <td>{{ record['procurement_center'] }}</td>
+                    <td>{{ record['batch_id'] }}</td>
+                    <td>{{ record['total'] }}</td>
+                    <td>{{ record['healthy'] }}</td>
+                    <td>{{ record['damaged'] }}</td>
+                    <td>{{ record['rotten'] }}</td>
+                    <td>{{ record['sprouted'] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="10" class="empty">No assessment records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
+```

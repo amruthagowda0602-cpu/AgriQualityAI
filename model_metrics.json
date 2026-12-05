@@ -1,0 +1,12 @@
+{
+    "class_accuracy": 92.73,
+    "precision": 72.22,
+    "recall": 86.67,
+    "f1_score": 78.79,
+    "test_objects": 55,
+    "total_predictions": 92,
+    "true_positives": 26,
+    "false_positives": 10,
+    "false_negatives": 4,
+    "iou_threshold": 0.5
+}

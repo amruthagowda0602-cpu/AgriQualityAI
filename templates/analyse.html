@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Evaluation - AgriQuality AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8f2;
+            color: #263b2a;
+        }
+
+        .analyze-container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-header a {
+            text-decoration: none;
+            color: #26733c;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #205c32;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #687568;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: #205c32;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #cbd8cb;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #38864b;
+        }
+
+        .upload-box {
+            padding: 25px;
+            border: 2px dashed #9fbea5;
+            border-radius: 12px;
+            text-align: center;
+            background: #f8fbf7;
+        }
+
+        .upload-box input {
+            border: none;
+            background: transparent;
+        }
+
+        #preview {
+            display: none;
+            max-width: 100%;
+            max-height: 350px;
+            margin: 20px auto;
+            border-radius: 10px;
+        }
+
+        .camera-section {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        #camera {
+            display: none;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+            margin: 15px auto;
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button, .submit-button {
+            border: none;
+            border-radius: 8px;
+            padding: 13px 22px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .camera-button, .capture-button {
+            background: #e6f2e7;
+            color: #205c32;
+        }
+
+        .capture-button {
+            display: none;
+        }
+
+        .submit-button {
+            background: #287a3d;
+            color: white;
+        }
+
+        .submit-button:hover {
+            background: #1e6030;
+        }
+
+        .note {
+            margin-top: 18px;
+            font-size: 13px;
+            color: #687568;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .analyze-container {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="analyze-container">
+
+        <div class="page-header">
+            <a href="/">← Home</a>
+            <a href="/officer">Officer Portal</a>
+        </div>
+
+        <h1>Officer Evaluation</h1>
+
+        <p class="subtitle">
+            Enter assessment details and upload or capture an onion image
+            for quality evaluation.
+        </p>
+
+        <form action="{{ url_for('result') }}"
+              method="POST"
+              enctype="multipart/form-data"
+              id="analysisForm">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <h3 class="section-title">Assessment Details</h3>
+
+            <div class="details-grid">
+
+                <div class="form-group">
+                    <label for="farmerId">Farmer ID</label>
+                    <input type="text"
+                           id="farmerId"
+                           name="farmer_id"
+                           placeholder="Enter registered farmer ID"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="center">Procurement Center / Mandi</label>
+                    <input type="text"
+                           id="center"
+                           name="procurement_center"
+                           placeholder="Enter center name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="batchId">Batch Number</label>
+                    <input type="text"
+                           id="batchId"
+                           name="batch_id"
+                           placeholder="Enter batch number"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="produce">Produce Type</label>
+                    <select name="produce" id="produce" required>
+                        <option value="Onion" selected>Onion</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <h3 class="section-title">Upload Onion Image</h3>
+
+            <div class="upload-box">
+                <label for="imageInput">Choose an onion image</label>
+
+                <input type="file"
+                       name="image"
+                       id="imageInput"
+                       accept="image/*"
+                       required>
+
+                <img id="preview" alt="Selected onion image preview">
+            </div>
+
+            <div class="camera-section">
+
+                <button type="button"
+                        class="camera-button"
+                        id="cameraButton">
+                    Open Camera
+                </button>
+
+                <video id="camera" autoplay playsinline></video>
+
+                <div class="button-row">
+                    <button type="button"
+                            class="capture-button"
+                            id="captureButton">
+                        Capture Image
+                    </button>
+                </div>
+
+                <canvas id="canvas" style="display:none;"></canvas>
+
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="submit-button">
+                    Analyze Onion Quality
+                </button>
+            </div>
+
+            <p class="note">
+                Upload a clear image of onions. The AI will detect onions
+                and classify them as HEALTHY, DAMAGED, ROTTEN or SPROUTED.
+            </p>
+
+        </form>
+    </div>
+
+    <script>
+        const imageInput = document.getElementById("imageInput");
+        const preview = document.getElementById("preview");
+        const camera = document.getElementById("camera");
+        const canvas = document.getElementById("canvas");
+        const cameraButton = document.getElementById("cameraButton");
+        const captureButton = document.getElementById("captureButton");
+        const analysisForm = document.getElementById("analysisForm");
+
+        let cameraStream = null;
+
+        imageInput.addEventListener("change", function () {
+            const file = imageInput.files[0];
+
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = "block";
+                stopCamera();
+            }
+        });
+
+        cameraButton.addEventListener("click", async function () {
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "environment" },
+                    audio: false
+                });
+
+                camera.srcObject = cameraStream;
+                camera.style.display = "block";
+                captureButton.style.display = "inline-block";
+                cameraButton.textContent = "Camera Open";
+
+            } catch (error) {
+                alert("Unable to open camera. Please allow camera permission or upload an image.");
+            }
+        });
+
+        captureButton.addEventListener("click", function () {
+            if (!camera.videoWidth || !camera.videoHeight) {
+                alert("Camera is not ready. Please try again.");
+                return;
+            }
+
+            canvas.width = camera.videoWidth;
+            canvas.height = camera.videoHeight;
+
+            const context = canvas.getContext("2d");
+            context.drawImage(camera, 0, 0, canvas.width, canvas.height);
+
+            canvas.toBlob(function (blob) {
+                if (!blob) {
+                    alert("Unable to capture image. Please try again.");
+                    return;
+                }
+
+                const capturedFile = new File(
+                    [blob],
+                    "captured_onion.jpg",
+                    { type: "image/jpeg" }
+                );
+
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(capturedFile);
+                imageInput.files = dataTransfer.files;
+
+                preview.src = URL.createObjectURL(blob);
+                preview.style.display = "block";
+
+                stopCamera();
+
+            }, "image/jpeg");
+        });
+
+        function stopCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(function (track) {
+                    track.stop();
+                });
+
+                cameraStream = null;
+            }
+
+            camera.srcObject = null;
+            camera.style.display = "none";
+            captureButton.style.display = "none";
+            cameraButton.textContent = "Open Camera";
+        }
+
+        analysisForm.addEventListener("submit", function (event) {
+            if (!imageInput.files.length) {
+                event.preventDefault();
+                alert("Please upload or capture an onion image.");
+            }
+        });
+
+        window.addEventListener("beforeunload", stopCamera);
+    </script>
+</body>
+</html>

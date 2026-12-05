@@ -1,0 +1,10 @@
+path: C:/Users/geeth/PycharmProjects/AgriQualityAI/onion_only_dataset
+
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 2
+names:
+  0: DEFECTED_ONION
+  1: FRESH_ONION

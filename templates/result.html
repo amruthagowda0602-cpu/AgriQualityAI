@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriQuality AI - Assessment Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .result-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .count-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .count-item {
+            padding: 20px 12px;
+            border-radius: 10px;
+            background: #f5f7f5;
+            text-align: center;
+        }
+
+        .count-item h3 {
+            margin: 8px 0 0;
+            font-size: 30px;
+        }
+
+        .inspection {
+            background: #fff4cc;
+            border-left: 5px solid #e5a000;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 18px;
+        }
+
+        .inspection h3 {
+            margin-top: 0;
+            color: #805600;
+        }
+
+        .notice {
+            color: #805600;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .result-image {
+            width: 100%;
+            max-width: 850px;
+            display: block;
+            margin: 15px auto;
+            border-radius: 10px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .detection-table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .detection-table th,
+        .detection-table td {
+            padding: 11px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .detection-table th {
+            background: #f0f3f0;
+        }
+
+        .detection-table tr:hover {
+            background: #f8faf8;
+        }
+
+        .inspection-status {
+            color: #805600;
+            font-weight: bold;
+        }
+
+        .page-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .page-links a {
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 7px;
+            background: #246b45;
+            color: white;
+        }
+
+        .page-links a:hover {
+            background: #174b30;
+        }
+
+        .empty-message {
+            padding: 15px;
+            background: #f5f7f5;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .result-container {
+                padding: 10px;
+            }
+
+            .result-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="result-container">
+
+    <h1>🧅 AgriQuality AI</h1>
+    <h2>Onion Quality Assessment Result</h2>
+
+    <p>{{ message or 'Assessment completed.' }}</p>
+
+    <div class="page-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('analyze') }}">Analyze Another Image</a>
+        <a href="{{ url_for('farmer') }}">Farmer Portal</a>
+        <a href="{{ url_for('officer') }}">Officer Portal</a>
+        <a href="{{ url_for('performance') }}">Model Performance</a>
+    </div>
+
+    <div class="result-card">
+        <h2>Assessment Details</h2>
+
+        <p><strong>Farmer:</strong> {{ farmer_name or '-' }}</p>
+        <p><strong>Farmer ID:</strong> {{ farmer_id or '-' }}</p>
+        <p><strong>Procurement Center:</strong> {{ procurement_center or '-' }}</p>
+        <p><strong>Batch ID:</strong> {{ batch_id or '-' }}</p>
+        <p><strong>Assessment Date:</strong> {{ assessment_date or '-' }}</p>
+        <p><strong>Total Onion Detections:</strong> {{ total or 0 }}</p>
+    </div>
+
+    <div class="result-card">
+        <h2>Four-Class Quality Summary</h2>
+
+        <div class="count-grid">
+            <div class="count-item">
+                <div>🟢 HEALTHY</div>
+                <h3>{{ counts.get('HEALTHY', 0) }}</h3>
+            </div>
+
+            <div class="count-item">
+                <div>🟠 DAMAGED</div>
+                <h3>{{ counts.get('DAMAGED', 0) }}</h3>
+            </div>
+
+            <div class="count-item">
+                <div>🔴 ROTTEN</div>
+                <h3>{{ counts.get('ROTTEN', 0) }}</h3>
+            </div>
+
+            <div class="count-item">
+                <div>🟣 SPROUTED</div>
+                <h3>{{ counts.get('SPROUTED', 0) }}</h3>
+            </div>
+        </div>
+
+        <div class="inspection">
+            <h3>🟡 NEEDS INSPECTION: {{ inspection_required_count or 0 }}</h3>
+
+            <p>
+                These onions could not be assigned a reliable quality category.
+                The classifiers may have disagreed, the prediction may have
+                had low confidence, or the detector may have indicated
+                a possible defect.
+            </p>
+
+            <p>
+                Manual inspection is recommended. These onions are not
+                automatically classified as healthy, damaged, rotten, or sprouted.
+            </p>
+        </div>
+
+        <p class="notice">
+            The four quality counts include only onions accepted by the
+            classification decision process. Uncertain predictions are
+            reported separately.
+        </p>
+    </div>
+
+    <div class="result-card">
+        <h2>Annotated Onion Detection Image</h2>
+
+        {% if detection_image %}
+            <img class="result-image"
+                 src="{{ detection_image }}"
+                 alt="Annotated onion detection result">
+        {% else %}
+            <p class="empty-message">Annotated image is not available.</p>
+        {% endif %}
+    </div>
+
+    <div class="result-card">
+        <h2>Individual Onion Predictions</h2>
+
+        {% if detections %}
+        <div class="table-wrapper">
+            <table class="detection-table">
+                <thead>
+                    <tr>
+                        <th>Onion</th>
+                        <th>Final Result</th>
+                        <th>Original Model</th>
+                        <th>V2 Model</th>
+                        <th>Detector</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in detections %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+
+                        <td class="inspection-status">
+                            {{ item.class_name or 'NEEDS_INSPECTION' }}
+                        </td>
+
+                        <td>
+                            {{ item.original_quality or '-' }}
+                            ({{ item.original_confidence if item.original_confidence is not none else '-' }}%)
+                        </td>
+
+                        <td>
+                            {{ item.v2_quality or '-' }}
+                            ({{ item.v2_confidence if item.v2_confidence is not none else '-' }}%)
+                        </td>
+
+                        <td>{{ item.detector_class or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="empty-message">No individual onion predictions are available.</p>
+        {% endif %}
+    </div>
+
+</div>
+</body>
+</html>
